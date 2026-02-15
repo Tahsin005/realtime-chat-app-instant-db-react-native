@@ -1,12 +1,11 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { useLocalSearchParams } from "expo-router";
+import { Text } from "react-native";
+import ChannelScreen from "../components/screens/ChannelScreen";
 
-const Channel = () => {
-  return (
-    <View>
-      <Text>Channel</Text>
-    </View>
-  )
+export default function Channel() {
+  const { channel } = useLocalSearchParams();
+
+  if (!channel) return <Text style={{ color: "red" }}>Channel not found</Text>;
+
+  return <ChannelScreen channel={channel as string} />;
 }
-
-export default Channel
