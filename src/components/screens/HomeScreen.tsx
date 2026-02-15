@@ -1,5 +1,6 @@
 import { Button, StyleSheet, Text, View } from "react-native";
 import { db } from "@/utils"; 
+import ChannelsList from "../ui/ChannelsList";
 
 export function HomeScreen() {
     const { user } = db.useAuth();
@@ -11,7 +12,7 @@ export function HomeScreen() {
                 {user?.isGuest ? "Guest" : user?.email}
             </Text>
             <Button title="sign out" onPress={() => db.auth.signOut()} />
-
+            <ChannelsList />
         </View>
     );
 }

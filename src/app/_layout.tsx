@@ -1,9 +1,13 @@
 import { Stack } from "expo-router";
-export default function RootLayout() {
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
+export default function RootLayout() {
   return (
-    <Stack>
+    <KeyboardProvider>
+      <Stack>
         <Stack.Screen name="index" options={{ title: "Home" }} />
-    </Stack>
+        <Stack.Screen name="[channel]" options={{ title: "Channel" }} />
+      </Stack>
+    </KeyboardProvider>
   );
 }
