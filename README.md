@@ -1,50 +1,58 @@
-# Welcome to your Expo app 👋
+# Realtime Chat App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A real-time messaging application built with **React Native**, **Expo**, and **InstantDB**.
 
-## Get started
+## Key Features
 
-1. Install dependencies
+- **Real-time Messaging**: Instant message delivery and updates powered by InstantDB.
+- **Channel-based Chat**: Organize conversations into multiple dedicated channels.
+- **User Presence**: See who's online with real-time presence indicators.
+- **Cross-Platform**: Designed for seamless performance on both Android and iOS.
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- **Framework**: [Expo](https://expo.dev) / [React Native](https://reactnative.dev)
+- **Database/Backend**: [InstantDB](https://www.instantdb.com) (Graph-based real-time database)
+- **Navigation**: [Expo Router](https://docs.expo.dev/router/introduction) (File-based routing)
+- **Styling**: Vanilla CSS-in-JS with a centralized [theme system](file:///home/tahsin005/Downloads/Codes/bits-and-pieces/react-native/real-time-chat-app/realtime-chat-app/src/theme.ts)
 
-   ```bash
-   npx expo start
-   ```
+## Getting Started
 
-In the output, you'll find options to open the app in a
+### Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Node.js](https://nodejs.org/) (Latest LTS)
+- [Bun](https://bun.sh/) (Recommended) or npm/yarn
+- Expo Go (for mobile preview)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 2. Installation
 
-## Get a fresh project
-
-When you're ready, run:
+Clone the repository and install dependencies:
 
 ```bash
-npm run reset-project
+bun install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 3. Setup Environment
 
-## Learn more
+Create a `.env.local` file in the root directory and add your InstantDB App ID:
 
-To learn more about developing your project with Expo, look at the following resources:
+```env
+EXPO_PUBLIC_INSTANT_APP_ID=your_app_id_here
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 4. Running the App
 
-## Join the community
+Start the development server:
 
-Join our community of developers creating universal apps.
+```bash
+bunx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Use the Expo Go app or an emulator to preview the application.
+
+## Learn More
+
+- [InstantDB Documentation](https://www.instantdb.com/docs)
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Native Documentation](https://reactnative.dev/docs/getting-started)
+
