@@ -1,10 +1,11 @@
 import { AppSchema } from "@/src/instant.schema"; 
 import { id, InstaQLEntity } from "@instantdb/react-native";
-import { View, Text, FlatList } from 'react-native'
+import { View, Text, FlatList, Keyboard, Pressable, TextInput } from 'react-native'
 import React, { useState } from 'react'
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { db, useProfile } from "@/utils";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
+import { Ionicons } from "@expo/vector-icons";
 
 interface ChannelScreenProps {
     channel: string;
@@ -33,6 +34,24 @@ export default function ChannelScreen({ channel }: ChannelScreenProps) {
 
     if (isLoading) return <Text>Loading...</Text>;
     if (error) return <Text>Error...</Text>;
+
+    function handleSendMessage() {
+        setMessage("");
+        Keyboard.dismiss();
+
+        const messageId = id();
+
+        const messageTx = db.tx.messages[messageId]
+            .create({
+                content: message,
+                timestamp: Date.now(),
+            })
+            .link({ author: profile?.id })
+            .link({ channel: channel });
+
+        db.transact(messageTx);
+    }
+
     return (
         <>
             <KeyboardStickyView
@@ -45,6 +64,47 @@ export default function ChannelScreen({ channel }: ChannelScreenProps) {
                     keyExtractor={({ id }) => id}
                     renderItem={({ item }) => <MessageContainer {...item} />}
                 />
+
+                <View
+                    style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        paddingHorizontal: 16,
+                        gap: 16,
+                    }}
+                >
+                    <TextInput
+                        placeholder="Enter your email!!!"
+                        autoFocus
+                        onChangeText={setMessage}
+                        value={message}
+                        onSubmitEditing={handleSendMessage}
+                        style={{
+                            flexGrow: 1,
+                            flexShrink: 1,
+                            fontSize: 20,
+                            borderWidth: 1,
+                            borderColor: "gray",
+                            borderRadius: 50,
+                            paddingHorizontal: 16,
+                            paddingVertical: 12,
+                            backgroundColor: "white",
+                        }}
+                    />
+
+                    <Pressable
+                        onPress={handleSendMessage}
+                        style={{
+                            backgroundColor: "black",
+                            padding: 6,
+                            borderRadius: 50,
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                    >
+                        <Ionicons name="send" size={18} color="white" />
+                    </Pressable>
+                </View>
             </KeyboardStickyView>
         </>
     )
